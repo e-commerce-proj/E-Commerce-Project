@@ -54,9 +54,18 @@
                             <input type="number" id="p-stock" min="0" step="1" required>
                         </div>
                     </div>
-                    <div class="field">
-                        <label for="p-image">Image URL <span class="muted">(optional, must start with https://)</span></label>
-                        <input type="url" id="p-image" placeholder="https://…">
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="p-file">Upload image <span class="muted">(JPEG, PNG or WebP, max 2 MB)</span></label>
+                            <input type="file" id="p-file" accept="image/jpeg,image/png,image/webp">
+                            <p class="hint">Saved in Supabase Storage (bucket “product-images”).</p>
+                        </div>
+                        <div class="field">
+                            <label for="p-image">…or image URL <span class="muted">(https://)</span></label>
+                            <input type="url" id="p-image" placeholder="https://…">
+                            <img id="p-preview" alt="Current product image" class="hidden"
+                                 style="margin-top:8px; max-height:90px; border-radius:8px; border:1px solid var(--line)">
+                        </div>
                     </div>
                     <div style="display:flex; gap:8px; flex-wrap:wrap">
                         <button type="submit" class="btn" id="save-btn">Add product</button>

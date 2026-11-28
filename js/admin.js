@@ -76,10 +76,49 @@ function resetForm() {
     document.getElementById("form-title").textContent = "Add a product";
     document.getElementById("save-btn").textContent = "Add product";
     document.getElementById("cancel-edit").classList.add("hidden");
+    showImagePreview(null);
     showAlert("product-msg", "");
 }
 
 document.getElementById("cancel-edit").addEventListener("click", resetForm);
+
+/* ---------- Product images: Supabase Storage ---------- */
+const IMAGE_BUCKET = "product-images";
+const IMAGE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+// Upload a picture (File or Blob) to the bucket and return its public https link.
+// The storage policies only let admins upload (see database.sql, section 6).
+async function uploadProductImage(file) {
+    const ext = IMAGE_TYPES[file.type];
+    if (!ext) throw new Error("Only JPEG, PNG or WebP images are allowed.");
+    if (file.size > 2 * 1024 * 1024) throw new Error("The image must be 2 MB or smaller.");
+
+    const path = `product-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await supabaseClient.storage
+        .from(IMAGE_BUCKET)
+        .upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+    if (error) throw error;
+
+    return supabaseClient.storage.from(IMAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+
+// If an image lives in our bucket, delete the file too (used when a product is deleted).
+async function deleteProductImage(imageUrl) {
+    const marker = `/storage/v1/object/public/${IMAGE_BUCKET}/`;
+    if (!imageUrl || !imageUrl.includes(marker)) return;
+    await supabaseClient.storage.from(IMAGE_BUCKET).remove([imageUrl.split(marker)[1]]);
+}
+
+// Small preview of the current / chosen image
+function showImagePreview(src) {
+    const img = document.getElementById("p-preview");
+    img.classList.toggle("hidden", !src);
+    if (src) img.src = src;
+}
+document.getElementById("p-file").addEventListener("change", e => {
+    const file = e.target.files[0];
+    showImagePreview(file ? URL.createObjectURL(file) : document.getElementById("p-image").value);
+});
 
 form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -100,6 +139,21 @@ form.addEventListener("submit", async e => {
     if (!(product.price >= 0)) return showAlert("product-msg", "Price must be 0 or more.");
     if (!Number.isInteger(product.stock) || product.stock < 0) return showAlert("product-msg", "Stock must be a whole number, 0 or more.");
     if (product.image_url && !/^https:\/\//i.test(product.image_url)) return showAlert("product-msg", "Image URL must start with https://");
+
+    // A chosen file is uploaded to Supabase Storage first; its public link becomes image_url.
+    const file = document.getElementById("p-file").files[0];
+    if (file) {
+        const saveBtn = document.getElementById("save-btn");
+        saveBtn.disabled = true;
+        try {
+            product.image_url = await uploadProductImage(file);
+        } catch (err) {
+            showAlert("product-msg", "Image upload failed: " + err.message);
+            return;
+        } finally {
+            saveBtn.disabled = false;
+        }
+    }
 
     const request = id
         ? supabaseClient.from("product").update(product).eq("product_id", id).select()   // UPDATE
@@ -129,6 +183,8 @@ rowsEl.addEventListener("click", async e => {
         document.getElementById("p-price").value = p.price;
         document.getElementById("p-stock").value = p.stock;
         document.getElementById("p-image").value = p.image_url || "";
+        document.getElementById("p-file").value = "";
+        showImagePreview(p.image_url);
         document.getElementById("form-title").textContent = `Edit product #${p.product_id}`;
         document.getElementById("save-btn").textContent = "Save changes";
         document.getElementById("cancel-edit").classList.remove("hidden");
@@ -157,6 +213,7 @@ rowsEl.addEventListener("click", async e => {
             showToast("Not deleted – RLS blocked it (admin only).", true);
             return;
         }
+        await deleteProductImage(p.image_url);   // remove its picture from Storage too
         showToast("Product deleted.");
         loadAdminData();
     }
