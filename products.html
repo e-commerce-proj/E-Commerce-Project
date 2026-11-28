@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop – CampusShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="products">
+    <div id="site-header"></div>
+
+    <main class="container page">
+        <div class="page-head">
+            <h1>Shop</h1>
+            <p>Browse by category, search by name, or ask the smart search in your own words.</p>
+        </div>
+
+        <!-- Smart search (Lab 9 + Part F) -->
+        <form class="smart-box" id="smart-form">
+            <label for="smart-search">Smart search <span class="smart-tag">Price · Stock · Keywords</span></label>
+            <div class="smart-row">
+                <input type="text" id="smart-search" autocomplete="off"
+                       placeholder='e.g. "accessories under 200", "laptop between 2000 and 3000 in stock"'>
+                <button class="btn" type="submit">Search</button>
+                <button class="btn btn-ghost hidden" type="button" id="smart-clear">Clear</button>
+            </div>
+            <div class="understood" id="smart-understood"></div>
+        </form>
+
+        <!-- Normal search, category filter and sorting (Labs 2 and 4) -->
+        <div id="browse-controls">
+            <div class="toolbar">
+                <input type="search" id="search-box" placeholder="Search products by name…" aria-label="Search by name">
+                <select id="sort-select" aria-label="Sort products">
+                    <option value="name">Sort: Name (A–Z)</option>
+                    <option value="low-high">Price: Low to High</option>
+                    <option value="high-low">Price: High to Low</option>
+                    <option value="newest">Newest first</option>
+                </select>
+                <label class="check"><input type="checkbox" id="in-stock-only"> In stock only</label>
+            </div>
+            <div class="category-bar" id="category-bar">
+                <button class="category-btn active" data-category="all">All</button>
+            </div>
+        </div>
+
+        <p class="result-count" id="result-count"></p>
+        <div id="product-list" class="product-grid">
+            <div class="loading">Loading products…</div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/smart-search.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

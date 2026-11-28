@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard – CampusShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+    <div id="site-header"></div>
+
+    <main class="container page">
+        <div class="page-head">
+            <h1>Analytics dashboard</h1>
+            <p>Lab 8 KPIs, read live from Supabase views. Cancelled orders are excluded from sales figures.</p>
+        </div>
+
+        <div class="kpi-grid" id="kpis">
+            <div class="loading">Loading figures…</div>
+        </div>
+
+        <div class="chart-grid">
+            <section class="chart-card">
+                <h3>Monthly revenue (AED)</h3>
+                <div class="chart-box"><canvas id="chart-monthly" aria-label="Monthly revenue line chart" role="img"></canvas></div>
+                <details><summary>Show as table</summary><div id="table-monthly"></div></details>
+            </section>
+            <section class="chart-card">
+                <h3>Top-selling products (units)</h3>
+                <div class="chart-box"><canvas id="chart-top" aria-label="Top products bar chart" role="img"></canvas></div>
+                <details><summary>Show as table</summary><div id="table-top"></div></details>
+            </section>
+            <section class="chart-card">
+                <h3>Revenue by category (AED)</h3>
+                <div class="chart-box"><canvas id="chart-category" aria-label="Revenue by category bar chart" role="img"></canvas></div>
+                <details><summary>Show as table</summary><div id="table-category"></div></details>
+            </section>
+            <section class="chart-card">
+                <h3>Orders by status</h3>
+                <div class="chart-box"><canvas id="chart-status" aria-label="Orders by status bar chart" role="img"></canvas></div>
+                <details><summary>Show as table</summary><div id="table-status"></div></details>
+            </section>
+        </div>
+
+        <section class="section">
+            <div class="section-head">
+                <h2>Low stock (5 or fewer)</h2>
+                <a href="admin.html">Restock in admin →</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Product</th><th>Category</th><th class="num">Stock</th></tr></thead>
+                    <tbody id="low-stock-rows"><tr><td colspan="3">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

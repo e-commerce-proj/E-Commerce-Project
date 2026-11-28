@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin – CampusShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+    <div id="site-header"></div>
+
+    <main class="container page">
+        <div class="page-head">
+            <h1>Store admin</h1>
+            <p>Add, edit and delete products, and move orders through their statuses.</p>
+        </div>
+
+        <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="products-tab" role="tab">Products</button>
+            <button class="tab" data-tab="orders-tab" role="tab">Orders</button>
+        </div>
+
+        <!-- PRODUCTS: INSERT / UPDATE / DELETE -->
+        <section id="products-tab">
+            <div class="two-col" style="grid-template-columns: 1fr;">
+                <form class="form-card" id="product-form">
+                    <h2 id="form-title">Add a product</h2>
+                    <div id="product-msg"></div>
+                    <input type="hidden" id="product-id">
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="p-name">Name</label>
+                            <input type="text" id="p-name" maxlength="120" required>
+                        </div>
+                        <div class="field">
+                            <label for="p-category">Category</label>
+                            <select id="p-category" required></select>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="p-description">Description</label>
+                        <textarea id="p-description" maxlength="600"></textarea>
+                    </div>
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="p-price">Price (AED)</label>
+                            <input type="number" id="p-price" min="0" step="0.01" required>
+                        </div>
+                        <div class="field">
+                            <label for="p-stock">Stock</label>
+                            <input type="number" id="p-stock" min="0" step="1" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="p-image">Image URL <span class="muted">(optional, must start with https://)</span></label>
+                        <input type="url" id="p-image" placeholder="https://…">
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap">
+                        <button type="submit" class="btn" id="save-btn">Add product</button>
+                        <button type="button" class="btn btn-ghost hidden" id="cancel-edit">Cancel editing</button>
+                    </div>
+                </form>
+
+                <div>
+                    <div class="toolbar">
+                        <input type="search" id="admin-search" placeholder="Filter the table by name…">
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th><th>Name</th><th>Category</th>
+                                    <th class="num">Price</th><th class="num">Stock</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="product-rows"><tr><td colspan="6">Loading…</td></tr></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ORDERS: UPDATE status -->
+        <section id="orders-tab" class="hidden">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order</th><th>Date</th><th>Customer</th><th>Items</th>
+                            <th class="num">Total</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="order-rows"><tr><td colspan="6">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

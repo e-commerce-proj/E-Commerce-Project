@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusShelf – University Bookstore</title>
+    <meta name="description" content="Textbooks, stationery, calculators, laptops and university merchandise for students.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Everything you need for this semester.</h1>
+                <p>Textbooks, stationery, calculators, laptops and university merchandise, all in one campus store.</p>
+
+                <form class="hero-search" id="hero-search" action="products.html">
+                    <input type="text" name="q" id="hero-query" aria-label="Smart search"
+                           placeholder='Try "scientific calculator under 100"'>
+                    <button class="btn btn-accent" type="submit">Search</button>
+                </form>
+                <div class="try-chips">
+                    <span>Try:</span>
+                    <button class="try-chip" data-q="laptop between 2000 and 3000">laptop between 2000 and 3000</button>
+                    <button class="try-chip" data-q="notebook pen under 30 in stock">notebook pen under 30 in stock</button>
+                    <button class="try-chip" data-q="database textbook">database textbook</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="section">
+                <div class="section-head">
+                    <h2>Shop by category</h2>
+                    <a href="products.html">View all products →</a>
+                </div>
+                <div class="category-tiles" id="category-tiles">
+                    <div class="loading">Loading categories…</div>
+                </div>
+            </section>
+
+            <section class="section" style="padding-bottom:56px">
+                <div class="section-head">
+                    <h2>New on the shelf</h2>
+                </div>
+                <div class="product-grid" id="featured-products">
+                    <div class="loading">Loading products…</div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

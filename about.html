@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – CampusShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+    <div id="site-header"></div>
+
+    <main class="container page">
+        <div class="prose">
+            <h1>About CampusShelf</h1>
+            <p>CampusShelf is the online bookstore for our university. Students can find textbooks, notebooks and stationery,
+               calculators, laptops and accessories, and university merchandise in one place, order online, and track their orders.</p>
+            <p>It was built for the INT424 final project (Project 1: University Bookstore Management System) using only
+               HTML, CSS, JavaScript and Supabase, and is hosted on GitHub Pages.</p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature"><h3>Live catalogue</h3><p>Every product, price and stock level comes from the Supabase database.</p></div>
+            <div class="feature"><h3>Smart search</h3><p>Ask in plain words: “calculator under 100”, “laptop between 2000 and 3000 in stock”.</p></div>
+            <div class="feature"><h3>Secure accounts</h3><p>Supabase Auth handles passwords. Row Level Security keeps each student's orders private.</p></div>
+            <div class="feature"><h3>Real orders</h3><p>Checkout saves your order and its items, checks stock, and lets you cancel before it ships.</p></div>
+        </div>
+
+        <div class="prose">
+            <h2>Project team</h2>
+            <ul>
+                <li>Student Name – Student ID</li>
+                <li>Student Name – Student ID</li>
+            </ul>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

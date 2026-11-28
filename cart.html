@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart – CampusShelf</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="cart">
+    <div id="site-header"></div>
+
+    <main class="container page">
+        <div class="page-head">
+            <h1>Shopping Cart</h1>
+            <p>Your cart is saved in this browser, so it's still here after a refresh.</p>
+        </div>
+
+        <div id="cart-notice"></div>
+
+        <div class="two-col">
+            <section class="panel">
+                <div id="cart-items"><div class="loading">Loading cart…</div></div>
+            </section>
+
+            <aside class="panel">
+                <h2>Order summary</h2>
+                <div class="summary-row"><span>Items</span><span id="item-count">0</span></div>
+                <div class="summary-row"><span>Delivery</span><span>Free on campus</span></div>
+                <div class="summary-row total"><span>Subtotal</span><span>AED <span id="subtotal">0.00</span></span></div>
+                <button class="btn btn-block" id="checkout-btn" style="margin-top:16px">Proceed to Checkout</button>
+                <button class="btn btn-ghost btn-block" id="clear-cart" style="margin-top:8px">Empty cart</button>
+            </aside>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
