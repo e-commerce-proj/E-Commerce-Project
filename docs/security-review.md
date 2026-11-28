@@ -1,6 +1,6 @@
 # Security Review – CampusShelf
 
-Five security risks in our application, why each is dangerous, and how we handled it. All policies are in `database/database.sql`, section 3.
+Five security risks in our application, why each is dangerous, and how we handled it. All policies are in `database/database.sql` (the `CREATE POLICY` statements).
 
 ---
 

@@ -1,7 +1,7 @@
 /* ==========================================================================
    checkout.js – Lab 6: validate the form, then INSERT into orders and order_items
 
-   The database also protects the order (see database.sql, section 2):
+   The database also protects the order (see the triggers in database.sql):
      • the order total starts at 0 and is recalculated from the items
      • each item's price is replaced with the real price from the product table
      • stock is checked and reduced; the insert fails if there isn't enough

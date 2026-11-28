@@ -26,7 +26,7 @@ CampusShelf is an online bookstore for university students. Students can browse 
 | **My Orders**: view your own orders and cancel them (UPDATE) | `my-orders.html` | 6 |
 | **Smart search**: price ranges, several keywords, in-stock and category words | `products.html`, `js/smart-search.js` | 9 |
 | **Admin**: add, edit and delete products, and change order status | `admin.html` | 7 |
-| **Product images** stored in Supabase Storage (bucket `product-images`, admin-only upload) | `admin.html`, `database/database.sql` §6 | – |
+| **Product images** stored in Supabase Storage (bucket `product-images`, admin-only upload) | `admin.html`, `database/database.sql` | – |
 | **Analytics dashboard**: KPIs, charts and low-stock list | `dashboard.html` | 8 |
 | Row Level Security on every table | `database/database.sql` | 4, 6, 10 |
 | Deployed on GitHub Pages | – | 10 |

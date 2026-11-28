@@ -87,7 +87,7 @@ const IMAGE_BUCKET = "product-images";
 const IMAGE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 // Upload a picture (File or Blob) to the bucket and return its public https link.
-// The storage policies only let admins upload (see database.sql, section 6).
+// The storage policies only let admins upload (storage.objects policies in database.sql).
 async function uploadProductImage(file) {
     const ext = IMAGE_TYPES[file.type];
     if (!ext) throw new Error("Only JPEG, PNG or WebP images are allowed.");
