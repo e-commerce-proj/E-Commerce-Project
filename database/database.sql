@@ -463,6 +463,15 @@ CREATE POLICY "Admins delete product images" ON storage.objects
     FOR DELETE TO authenticated
     USING (bucket_id = 'product-images' AND public.is_admin());
 
+-- Re-link the sample photos (product-1.jpg … product-27.jpg) if they are already
+-- in the bucket, e.g. when this script is run again. Photos: docs/image-credits.md
+UPDATE product p
+SET image_url = 'https://pnatwpzjynnetwieyjoj.supabase.co/storage/v1/object/public/product-images/product-'
+                || p.product_id || '.jpg'
+WHERE EXISTS (SELECT 1 FROM storage.objects o
+              WHERE o.bucket_id = 'product-images'
+                AND o.name = 'product-' || p.product_id || '.jpg');
+
 
 /* --------------------------------------------------------------------------
    7. After you register your own account on the website, make it an admin:

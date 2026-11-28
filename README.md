@@ -26,6 +26,7 @@ CampusShelf is an online bookstore for university students. Students can browse 
 | **My Orders**: view your own orders and cancel them (UPDATE) | `my-orders.html` | 6 |
 | **Smart search**: price ranges, several keywords, in-stock and category words | `products.html`, `js/smart-search.js` | 9 |
 | **Admin**: add, edit and delete products, and change order status | `admin.html` | 7 |
+| **Product images** stored in Supabase Storage (bucket `product-images`, admin-only upload) | `admin.html`, `database/database.sql` §6 | – |
 | **Analytics dashboard**: KPIs, charts and low-stock list | `dashboard.html` | 8 |
 | Row Level Security on every table | `database/database.sql` | 4, 6, 10 |
 | Deployed on GitHub Pages | – | 10 |
@@ -61,7 +62,8 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 │   └── analytics.sql        Lab 8 KPI queries + RLS check queries
 ├── docs/
 │   ├── rest-api.md          curl tests for GET / POST / PATCH / DELETE (Lab 7)
-│   └── security-review.md   Five risks and how they are handled
+│   ├── security-review.md   Five risks and how they are handled
+│   └── image-credits.md     Unsplash photographers for the product photos
 └── README.md
 ```
 
@@ -87,7 +89,7 @@ erDiagram
         text description
         numeric price "NOT NULL, >= 0"
         int stock "NOT NULL, >= 0"
-        text image_url
+        text image_url "link to the photo in Supabase Storage"
         int category_id FK
         timestamptz created_at
     }
