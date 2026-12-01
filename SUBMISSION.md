@@ -36,3 +36,7 @@ Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](do
 | Instructions for running the project | *How to run the project* |
 | GitHub repository URL | Table at the top |
 | GitHub Pages URL | Table at the top |
+
+## Building the upload folder
+
+Run `node tools/build-submission.js` in the project folder. It creates **`Moodle Submission/`** with every file above, numbered 01–10, and PDFs of the README, security review, reflection and presentation notes. Re-run it after any change, for example after adding the student names. The presentation files (`08-Presentation.pptx` / `.pdf`) are exported from the slide deck (Share → Export) and are kept when the folder is rebuilt.
