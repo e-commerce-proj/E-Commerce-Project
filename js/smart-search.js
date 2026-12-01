@@ -38,6 +38,7 @@ function parseSmartQuery(query, categories) {
         maxPrice: null,
         inStock: false,
         categories: [],     // [{ category_id, category_name }]
+        categoryWords: [],  // the words that picked a category (used for ranking)
         keywords: []
     };
     const NUM = "(?:aed\\s*)?(\\d+(?:\\.\\d+)?)";
@@ -87,6 +88,7 @@ function parseSmartQuery(query, categories) {
         );
         if (match) {
             if (!result.categories.includes(match)) result.categories.push(match);
+            if (!result.categoryWords.includes(s)) result.categoryWords.push(s);
         } else {
             result.keywords.push(s);
         }
@@ -126,17 +128,36 @@ async function fetchSmartCandidates(parsed) {
 /* --------------------------------------------------------------------------
    Step 3 – score and rank (Lab 9, Part A)
    -------------------------------------------------------------------------- */
+// The main noun of a product name is usually its last real word:
+// "Lenovo IdeaPad Student Laptop 15"" → laptop, "Laptop Backpack 15.6"" → backpack,
+// "A4 Spiral Notebook (Pack of 3)" → notebook, "University Hoodie – Navy" → hoodie
+function mainNoun(name) {
+    const words = name.toLowerCase()
+        .replace(/\(.*?\)/g, " ")          // drop "(Pack of 3)", "(4th Ed.)"
+        .replace(/\s[–—-]\s.*$/, " ")      // drop " – Navy"
+        .split(/[^a-z0-9]+/)
+        .filter(w => w.length > 2 && !/\d/.test(w));
+    return stem(words[words.length - 1] || "");
+}
+
 function scoreProduct(product, keywords) {
     const name = product.name.toLowerCase();
     const description = (product.description || "").toLowerCase();
     const category = (product.category?.category_name || "").toLowerCase();
+    const noun = mainNoun(product.name);
+
+    const descriptionStart = description.split(/\s+/).slice(0, 3).join(" ");
+    const wholeWord = (text, word) => new RegExp(`\\b${word}(s|es)?\\b`).test(text);
 
     let score = 0;
     let matched = 0;
     keywords.forEach(word => {
         let hit = false;
-        if (name.includes(word)) { score += 3; hit = true; }
+        if (word === noun) score += 2;      // the product IS this thing, not just related to it
+        if (wholeWord(name, word)) { score += 3; hit = true; }          // "pen" in "Gel Pen Set"
+        else if (name.includes(word)) { score += 1; hit = true; }      // "pen" inside "Pencil"
         if (description.includes(word)) { score += 1; hit = true; }
+        if (descriptionStart.includes(word)) score += 1;               // "Lightweight laptop with…"
         if (category.includes(word)) { score += 1; hit = true; }
         if (hit) matched++;
     });
@@ -150,14 +171,22 @@ async function smartSearch(query, categories) {
     const { data, error } = await fetchSmartCandidates(parsed);
     if (error) return { parsed, error, results: [] };
 
-    let results = data;
-    if (parsed.keywords.length) {
-        results = data
-            .map(p => ({ product: p, score: scoreProduct(p, parsed.keywords) }))
-            .filter(r => r.score > 0)
-            .sort((a, b) => b.score - a.score || a.product.price - b.product.price)
-            .map(r => r.product);
-    }
+    // Keywords decide which products are shown (score > 0) and how they rank.
+    // Category words ("laptop", "calculator") already filtered the category in the
+    // database; here they only push the products that ARE that thing to the top,
+    // so "laptop under 3000" lists the laptop before the mouse and the backpack.
+    const results = data
+        .map(p => ({
+            product: p,
+            keywordScore: parsed.keywords.length ? scoreProduct(p, parsed.keywords) : 0,
+            categoryScore: scoreProduct(p, parsed.categoryWords)
+        }))
+        .filter(r => !parsed.keywords.length || r.keywordScore > 0)
+        .sort((a, b) =>
+            (b.keywordScore + b.categoryScore) - (a.keywordScore + a.categoryScore) ||
+            a.product.price - b.product.price)
+        .map(r => r.product);
+
     return { parsed, error: null, results };
 }
 
