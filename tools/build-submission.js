@@ -10,7 +10,9 @@ const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "Moodle Submission");
 const REPO = "https://github.com/e-commerce-proj/E-Commerce-Project";
 const SITE = "https://e-commerce-proj.github.io/E-Commerce-Project/";
-const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+// Browsers used to print PDFs (headless). Chrome first, Edge as a fallback.
+const BROWSERS = ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+                  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"].filter(b => fs.existsSync(b));
 
 // Made outside this script (exported from the slide deck / generated in Word format), never deleted
 const keep = new Set(["00-Submission-Document.docx", "08-Presentation.pptx", "08-Presentation.pdf"]);
@@ -68,15 +70,17 @@ async function mdToPdf(mdFile, pdfName, title) {
 </style></head><body>${body}</body></html>`;
   const tmpHtml = path.join(os.tmpdir(), `submission-${pdfName}.html`);
   fs.writeFileSync(tmpHtml, html);
-  // Edge sometimes hangs in headless mode: give it 60 s, and try a second time with a fresh profile.
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  // A headless browser sometimes hangs: give each try 60 s, and fall back to the next browser.
+  const tries = [...BROWSERS, ...BROWSERS];
+  for (let attempt = 1; attempt <= tries.length; attempt++) {
+    const browser = tries[attempt - 1];
     const profile = fs.mkdtempSync(path.join(os.tmpdir(), "edge-pdf-"));
     try {
-      execFileSync(EDGE, ["--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", `--user-data-dir=${profile}`,
+      execFileSync(browser, ["--headless=new", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", `--user-data-dir=${profile}`,
         `--print-to-pdf=${path.join(OUT, pdfName)}`, "file:///" + tmpHtml.replace(/\\/g, "/")], { stdio: "ignore", timeout: 60000 });
       break;
     } catch (e) {
-      if (attempt === 2) throw new Error(`Edge could not print ${pdfName}: ${e.message}`);
+      if (attempt === tries.length) throw new Error(`Could not print ${pdfName}: ${e.message}`);
     } finally {
       try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
     }
