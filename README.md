@@ -6,7 +6,7 @@ CampusShelf is an online bookstore for university students. Students can browse 
 
 | | |
 |---|---|
-| **Students** | _Student Name – ID_, _Student Name – ID_ |
+| **Students** | ⚠ _Student Name – Student ID_ (add every group member before submitting) |
 | **GitHub repository** | https://github.com/malikmufid/E-Commerce-Project |
 | **Live site (GitHub Pages)** | https://malikmufid.github.io/E-Commerce-Project/ |
 
@@ -60,7 +60,11 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 │   ├── database.sql         Tables, triggers, RLS policies, views, sample products
 │   ├── sample-orders.sql    Optional order history for the dashboard
 │   └── analytics.sql        Lab 8 KPI queries + RLS check queries
+├── screenshots/             24 screenshots of the working site, Supabase and GitHub
 ├── docs/
+│   ├── erd.png / erd.svg    Entity Relationship Diagram
+│   ├── reflection.md        Business insights, smart-search reflection, lessons learned
+│   ├── presentation-notes.md  Presentation script and likely questions
 │   ├── rest-api.md          curl tests for GET / POST / PATCH / DELETE (Lab 7)
 │   ├── security-review.md   Five risks and how they are handled
 │   └── image-credits.md     Unsplash photographers for the product photos
@@ -71,54 +75,17 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 
 Five tables, named as in the project brief (Part B): `category`, `product`, `customers`, `orders`, `order_items`. The `orders` table links to the Supabase Auth user (UUID), as described in the Lab 6 schema note.
 
-```mermaid
-erDiagram
-    AUTH_USERS ||--|| CUSTOMER : "has profile"
-    AUTH_USERS ||--o{ ORDER : places
-    ORDER ||--|{ ORDER_ITEM : contains
-    PRODUCT ||--o{ ORDER_ITEM : "appears in"
-    CATEGORY ||--o{ PRODUCT : groups
+![Entity Relationship Diagram](docs/erd.png)
 
-    CATEGORY {
-        serial category_id PK
-        text category_name "NOT NULL, UNIQUE"
-    }
-    PRODUCT {
-        serial product_id PK
-        text name "NOT NULL"
-        text description
-        numeric price "NOT NULL, >= 0"
-        int stock "NOT NULL, >= 0"
-        text image_url "link to the photo in Supabase Storage"
-        int category_id FK
-        timestamptz created_at
-    }
-    CUSTOMER {
-        serial customer_id PK
-        text name "NOT NULL"
-        text email "NOT NULL, UNIQUE"
-        timestamptz created_at
-        uuid auth_user_id FK "UNIQUE"
-        boolean is_admin
-    }
-    ORDER {
-        bigserial order_id PK
-        uuid customer_id FK
-        timestamptz order_date
-        text status "Pending/Paid/Processing/Shipped/Delivered/Cancelled"
-        numeric total
-        text shipping_name
-        text shipping_address
-        text phone
-    }
-    ORDER_ITEM {
-        serial order_item_id PK
-        bigint order_id FK
-        int product_id FK
-        int quantity "> 0"
-        numeric price
-    }
-```
+*ERD: [docs/erd.png](docs/erd.png) (also [docs/erd.svg](docs/erd.svg)). Supabase's own Schema Visualizer view: [screenshots/18-erd-supabase-schema-visualizer.jpg](screenshots/18-erd-supabase-schema-visualizer.jpg).*
+
+| Table | Primary key | Foreign keys | Relationship |
+|---|---|---|---|
+| `category` | `category_id` | – | one category has many products |
+| `product` | `product_id` | `category_id` → `category` | one product appears in many order items |
+| `customers` | `customer_id` | `auth_user_id` → `auth.users` (unique) | one login ↔ one customer profile |
+| `orders` | `order_id` | `customer_id` → `auth.users` | one customer places many orders |
+| `order_items` | `order_item_id` | `order_id` → `orders`, `product_id` → `product` | one order contains many items |
 
 **Database logic (triggers in `database.sql`):**
 - When someone registers, a `customers` row is created automatically.
@@ -150,20 +117,42 @@ Repository → Settings → Pages → Source: *Deploy from a branch* → Branch 
 
 1. **Rules** pick out the price (`under 100`, `below 50`, `over 200`, `between 50 and 200`, `50-200`), stock words (`in stock`, `available`), and category words (`calculator`, `textbooks`, `laptop`, `stationery`, `merchandise`).
 2. **The database filters** with `.gte/.lte("price")`, `.gt("stock", 0)`, `.in("category_id")` and `.or(name.ilike…, description.ilike…)`, so results always come from Supabase.
-3. **Scoring** (as in Lab 9) ranks the results: +3 when a keyword is in the name, +1 in the description or category, and +2 when all keywords match.
+3. **Scoring** (as in Lab 9) ranks the results: +3 for a whole-word match in the name (+1 for a partial one, so "pen" doesn't count fully inside "pencil"), +2 when the word is the product's main noun ("Lenovo IdeaPad Student **Laptop**" vs "Laptop **Backpack**"), +1 for the description or category, and +2 when all keywords match.
 
 The page shows what it understood, for example *Max AED 100 · Category: Calculators · "scientific"*.
 
 | Query | Result |
 |---|---|
 | `scientific calculator under 100` | Casio fx-991EX, fx-82MS |
-| `accessories under 200` | Mouse, backpack, USB-C hub |
+| `accessories under 200` | Wireless Mouse, USB-C Hub, Laptop Backpack |
+| `laptop under 3000` | Lenovo IdeaPad laptop first, then laptop accessories |
 | `notebook pen under 30 in stock` | Gel Pen Set, Mechanical Pencil Kit |
 | `laptop between 2000 and 3000` | Lenovo IdeaPad |
 | `budget notebook computer` ❌ | "notebook" is read as the *Notebooks & Stationery* category, and "budget" and "computer" match nothing there, so there are no results, although the user meant a cheap laptop |
 
 **Reflection:** This is pattern matching, not AI. It only understands the exact words and patterns we coded. A real AI search would use embeddings or a language model, so "cheap", "budget-friendly" or "notebook computer" would be understood by meaning, not spelling. That needs a secret API key, and a secret key can't be kept in a static GitHub Pages site. It would need a server, such as a Supabase Edge Function.
 
+## Screenshots
+
+All in [screenshots/](screenshots/), taken on the live site on 1 December 2026:
+
+| # | What it shows |
+|---|---|
+| 01–04 | Home page, category filter + price sort, smart search, product details |
+| 05–08 | Cart, checkout form, order confirmation, My Orders (with a cancelled order) |
+| 09–12 | Admin: product editing with image upload, order status; analytics dashboard (KPIs, charts, low stock) |
+| 13–15 | Register, login and smart search on a phone-sized screen |
+| 16–17 | REST API: `GET /product` → 200 with JSON; `GET /orders` while logged out → 401 permission denied |
+| 18 | ERD in Supabase's Schema Visualizer |
+| 19–20 | RLS policies for every table |
+| 21 | Supabase Storage bucket with the product photos |
+| 22 | SQL Editor: saved snippets and a Lab 8 query result |
+| 23–24 | GitHub repository and GitHub Pages deployment |
+
 ## Security
 
-The five risks and how each one is handled are in [docs/security-review.md](docs/security-review.md). In short, every table has RLS turned on; customers only see and cancel their own orders; only admins can change products; prices, totals and stock are enforced by the database; all text from the database is escaped before it goes on the page.
+The five risks, how each one is handled, and the tests that prove it are in [docs/security-review.md](docs/security-review.md). In short, every table has RLS turned on; customers only see and cancel their own orders; only admins can change products; prices, totals and stock are enforced by the database; all text from the database is escaped before it goes on the page.
+
+## Reflection
+
+Business insights from the dashboard, what we learned from the smart search, problems we solved and next steps: [docs/reflection.md](docs/reflection.md).
