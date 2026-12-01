@@ -8,8 +8,8 @@ const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const OUT = path.join(ROOT, "Moodle Submission");
-const REPO = "https://github.com/malikmufid/E-Commerce-Project";
-const SITE = "https://malikmufid.github.io/E-Commerce-Project/";
+const REPO = "https://github.com/e-commerce-proj/E-Commerce-Project";
+const SITE = "https://e-commerce-proj.github.io/E-Commerce-Project/";
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 
 // Made outside this script (exported from the slide deck / generated in Word format), never deleted
@@ -43,7 +43,7 @@ async function mdToPdf(mdFile, pdfName, title) {
   const res = await fetch("https://api.github.com/markdown", {
     method: "POST",
     headers: { "Content-Type": "application/json", "Accept": "text/html", "User-Agent": "build-submission-script" },
-    body: JSON.stringify({ text: md, mode: "gfm", context: "malikmufid/E-Commerce-Project" })
+    body: JSON.stringify({ text: md, mode: "gfm", context: "e-commerce-proj/E-Commerce-Project" })
   });
   if (!res.ok) throw new Error(`GitHub markdown API ${res.status} for ${mdFile}`);
   const body = await res.text();

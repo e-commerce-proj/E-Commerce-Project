@@ -4,7 +4,7 @@ The slides follow the brief's suggested order (section 7). Each slide has speake
 
 ## Before you start (5 minutes before)
 
-- [ ] Open the live site: https://malikmufid.github.io/E-Commerce-Project/ and press **Ctrl+F5**.
+- [ ] Open the live site: https://e-commerce-proj.github.io/E-Commerce-Project/ and press **Ctrl+F5**.
 - [ ] Log in as the **admin** account in one browser window.
 - [ ] Log in as the **second (normal) account** in a private/incognito window (for the RLS demo).
 - [ ] Open Supabase: *Database → Schema Visualizer*, *Database → Policies*, and the SQL Editor snippet **3 - analytics.sql**.

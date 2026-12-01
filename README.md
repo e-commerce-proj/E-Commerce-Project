@@ -6,9 +6,9 @@ CampusShelf is an online bookstore for university students. Students can browse 
 
 | | |
 |---|---|
-| **Students** | ⚠ _Student Name – Student ID_ (add every group member before submitting) |
-| **GitHub repository** | https://github.com/malikmufid/E-Commerce-Project |
-| **Live site (GitHub Pages)** | https://malikmufid.github.io/E-Commerce-Project/ |
+| **Students** | Malik Mufid – 202110971 · Omar Jamal – 202211445 · Mohamed Ziad – 202110583 |
+| **GitHub repository** | https://github.com/e-commerce-proj/E-Commerce-Project |
+| **Live site (GitHub Pages)** | https://e-commerce-proj.github.io/E-Commerce-Project/ |
 
 ---
 
