@@ -12,7 +12,8 @@ const REPO = "https://github.com/malikmufid/E-Commerce-Project";
 const SITE = "https://malikmufid.github.io/E-Commerce-Project/";
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 
-const keep = new Set(["08-Presentation.pptx", "08-Presentation.pdf"]);   // exported by hand, never deleted
+// Made outside this script (exported from the slide deck / generated in Word format), never deleted
+const keep = new Set(["00-Submission-Document.docx", "08-Presentation.pptx", "08-Presentation.pdf"]);
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (!keep.has(f)) fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
 
@@ -67,11 +68,20 @@ async function mdToPdf(mdFile, pdfName, title) {
 </style></head><body>${body}</body></html>`;
   const tmpHtml = path.join(os.tmpdir(), `submission-${pdfName}.html`);
   fs.writeFileSync(tmpHtml, html);
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), "edge-pdf-"));
-  execFileSync(EDGE, ["--headless", "--disable-gpu", "--no-pdf-header-footer", `--user-data-dir=${profile}`,
-    `--print-to-pdf=${path.join(OUT, pdfName)}`, "file:///" + tmpHtml.replace(/\\/g, "/")], { stdio: "ignore" });
+  // Edge sometimes hangs in headless mode: give it 60 s, and try a second time with a fresh profile.
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), "edge-pdf-"));
+    try {
+      execFileSync(EDGE, ["--headless", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", `--user-data-dir=${profile}`,
+        `--print-to-pdf=${path.join(OUT, pdfName)}`, "file:///" + tmpHtml.replace(/\\/g, "/")], { stdio: "ignore", timeout: 60000 });
+      break;
+    } catch (e) {
+      if (attempt === 2) throw new Error(`Edge could not print ${pdfName}: ${e.message}`);
+    } finally {
+      try { fs.rmSync(profile, { recursive: true, force: true }); } catch {}
+    }
+  }
   fs.rmSync(tmpHtml, { force: true });
-  fs.rmSync(profile, { recursive: true, force: true });
 }
 
 (async () => {
@@ -86,6 +96,8 @@ async function mdToPdf(mdFile, pdfName, title) {
 
   fs.writeFileSync(path.join(OUT, "00-READ-ME-FIRST.txt"), [
     "INT424 Final Project – CampusShelf (Project 1: University Bookstore)",
+    "",
+    "00  Everything in one Word file  00-Submission-Document.docx (all 8 items + reflection + full SQL)",
     "",
     "01  GitHub repository URL        01-GitHub-Repository-URL.txt",
     "02  GitHub Pages URL             02-GitHub-Pages-URL.txt",
