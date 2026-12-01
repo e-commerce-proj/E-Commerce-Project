@@ -352,12 +352,14 @@ SET public = EXCLUDED.public,
     allowed_mime_types = EXCLUDED.allowed_mime_types;
 
 DROP POLICY IF EXISTS "Public can view product images" ON storage.objects;
+DROP POLICY IF EXISTS "Admins list product images"     ON storage.objects;
 DROP POLICY IF EXISTS "Admins upload product images"   ON storage.objects;
 DROP POLICY IF EXISTS "Admins replace product images"  ON storage.objects;
 DROP POLICY IF EXISTS "Admins delete product images"   ON storage.objects;
 
-CREATE POLICY "Public can view product images" ON storage.objects
-    FOR SELECT USING (bucket_id = 'product-images');
+CREATE POLICY "Admins list product images" ON storage.objects
+    FOR SELECT TO authenticated
+    USING (bucket_id = 'product-images' AND public.is_admin());
 CREATE POLICY "Admins upload product images" ON storage.objects
     FOR INSERT TO authenticated
     WITH CHECK (bucket_id = 'product-images' AND public.is_admin());
