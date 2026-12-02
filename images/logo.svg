@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>CampusShelf</title>
+  <rect width="64" height="64" rx="14" fill="#c46a2b"/>
+  <rect x="13" y="16" width="9" height="32" rx="2" fill="#faf7f1"/>
+  <rect x="25" y="12" width="9" height="36" rx="2" fill="#e5efe9"/>
+  <rect x="37" y="19" width="8" height="29" rx="2" fill="#faf7f1" transform="rotate(-12 41 48)"/>
+  <rect x="10" y="48" width="44" height="4" rx="2" fill="#1d2433"/>
+</svg>

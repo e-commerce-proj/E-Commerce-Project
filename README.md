@@ -49,6 +49,7 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 ├── admin.html               Product + order management (admins only)
 ├── dashboard.html           Analytics (admins only)
 ├── about.html
+├── images/logo.svg          Site logo (browser-tab icon)
 ├── css/style.css
 ├── js/
 │   ├── supabase.js          Supabase URL + anon key  ← edit this
