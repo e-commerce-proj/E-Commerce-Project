@@ -30,7 +30,7 @@ The database compares `auth.uid()` (the logged-in user) with the row's owner. If
 
 **How to demonstrate it.** Log in as user A, place an order and note its number. Log in as user B and open `order-confirmation.html?id=<A's number>`. The page shows "Order not found".
 
-**Evidence.** Tested on the live site with a second account: opening order #1 showed "Order not found", My Orders was empty, and reading `orders`/`order_items` from the console returned 0 rows. Logged out, the REST API answers **401 "permission denied for table orders"** (`screenshots/17-rest-api-orders-blocked-401.png`). Policy list: `screenshots/19-rls-policies-category-customers.jpg` and `screenshots/20-rls-policies-orders-product.jpg`.
+**Evidence.** Re-tested on the live site on 2 December 2026, logged in as the normal customer `student@campusshelf.com`: opening `order-confirmation.html?id=1` (an order of the admin account) showed "Order not found", reading `orders` from the console returned only the student's own order (#40), trying to set its own `is_admin` returned "permission denied for table customers", and the Admin page showed "Admins only". Logged out, the REST API answers **401 "permission denied for table orders"** (`screenshots/17-rest-api-orders-blocked-401.png`). Policy list: `screenshots/19-rls-policies-category-customers.jpg` and `screenshots/20-rls-policies-orders-product.jpg`.
 
 ## 3. Unauthorised changes to products, prices and orders
 

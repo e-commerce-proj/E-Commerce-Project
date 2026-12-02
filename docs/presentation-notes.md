@@ -5,8 +5,8 @@ The slides follow the brief's suggested order (section 7). Each slide has speake
 ## Before you start (5 minutes before)
 
 - [ ] Open the live site: https://e-commerce-proj.github.io/E-Commerce-Project/ and press **Ctrl+F5**.
-- [ ] Log in as the **admin** account in one browser window.
-- [ ] Log in as the **second (normal) account** in a private/incognito window (for the RLS demo).
+- [ ] Log in as the **admin** (`admin@campusshelf.com`) in one browser window.
+- [ ] Log in as the **student** (`student@campusshelf.com`) in a private/incognito window (for the RLS demo).
 - [ ] Open Supabase: *Database → Schema Visualizer*, *Database → Policies*, and the SQL Editor snippet **3 - analytics.sql**.
 - [ ] Open the GitHub repository and *Settings → Pages*.
 - [ ] Have `docs/rest-api.md` ready for the curl commands (optional).
@@ -26,7 +26,7 @@ The slides follow the brief's suggested order (section 7). Each slide has speake
 | 8 | Smart search | `laptop under 3000`, `scientific calculator under 100`, then the failing `budget notebook computer` |
 | 9 | Analytics dashboard | Dashboard page; run one query from the analytics snippet |
 | 10 | GitHub deployment | Settings → Pages; explain git push → redeploy |
-| 11 | Security risks | Risks slide; second account opens `order-confirmation.html?id=1` → "Order not found" |
+| 11 | Security risks | Risks slide; log in as the student account, open `order-confirmation.html?id=1` → "Order not found" |
 
 ## Likely questions and short answers
 

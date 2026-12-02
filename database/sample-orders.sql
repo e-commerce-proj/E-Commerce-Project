@@ -21,8 +21,9 @@ BEGIN
             INSERT INTO orders (customer_id, order_date, status, shipping_name, shipping_address, phone)
             VALUES (
                 users[1 + floor(random() * array_length(users, 1))::int],
-                date_trunc('month', now()) - make_interval(months => month_back)
-                    + make_interval(days => floor(random() * 27)::int, hours => floor(random() * 23)::int),
+                LEAST(now() - interval '1 hour',
+                      date_trunc('month', now()) - make_interval(months => month_back)
+                      + make_interval(days => floor(random() * 27)::int, hours => floor(random() * 23)::int)),
                 'Paid',
                 'Sample Customer',
                 'University Campus, Building ' || (1 + floor(random() * 9)::int),
