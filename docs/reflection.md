@@ -51,7 +51,3 @@ Our smart search understands **price rules** ("under 100", "between 50 and 200")
 - **Email confirmation is turned off** for classroom testing. It should be on for real users.
 - **No pagination.** Fine for 27 products, but a large catalogue would need pages or "load more".
 - **AI search** through an Edge Function, as described in section 2.
-
-## 5. Use of AI assistance
-
-As allowed by the project guidelines (section 9), we used an AI coding assistant (Claude) while building this project. It helped with planning, writing and testing code, and with the documentation. We based the project on our own lab work (Labs 1–10). We reviewed the generated code, tested every feature on the live site ourselves, and can explain and change each part: the database design, the RLS policies, the triggers and the JavaScript for each page.
