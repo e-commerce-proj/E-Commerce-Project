@@ -11,27 +11,27 @@ Figures from the live dashboard (`dashboard.html`) on 2 December 2026. Cancelled
 | Average order value | AED 168.16 |
 | Customers / products / low-stock products | 2 / 27 / 9 |
 
-**Insight 1: University merchandise earns the most.** University Merchandise brought in the most revenue (AED 1,923, **31%** of sales) although it has only 4 of the 27 products (15%). Textbooks came second (AED 1,235, 20%), and Notebooks & Stationery earned the least (AED 951, 15%). → *Give merchandise more space on the home page and keep it well stocked.*
+**Insight 1: University-branded products sell best.** University Merchandise brought in the most revenue (AED 1,923, **31%** of sales), although it has only 4 of the 27 products (15%). Second was Textbooks (AED 1,235, 20%), and the least was Notebooks & Stationery (AED 951, 15%). → *Give merchandise more space on the home page and make sure it is never out of stock.*
 
-**Insight 2: Cheap items sell the most units.** The two best sellers by units are the University Lanyard & ID Holder (15 units, AED 12) and the Mechanical Pencil Kit (14 units, AED 18). → *Small, cheap items are bought often; place them near the checkout as add-ons.*
+**Insight 2: The cheaper the product, the more people buy.** The University Lanyard & ID Holder (15 units, AED 12) and the Mechanical Pencil Kit (14 units, AED 18) are the top sellers by units sold. Both are small and inexpensive. → *Items like these are purchased frequently; put them near the checkout as extras.*
 
-**Insight 3: Laptops tie up most of our stock money.** Laptops & Accessories hold **AED 37,283** of stock value, about **52% of all stock** (AED 72,266), but earned only AED 1,068 (17% of sales). → *Order fewer expensive laptops at a time and promote the ones we already have, for example through a student discount.*
+**Insight 3: Laptops take up most of our stock money.** There are **AED 37,283** worth of Laptops & Accessories on hand, about **52% of all stock value** (AED 72,266), but they earned only AED 1,068 (17% of sales). → *Order fewer expensive laptops at a time and promote the ones we currently have, for example with a student discount.*
 
-**Insight 4: Sales are growing.** Monthly revenue grew from **AED 834 in July (4 orders) to AED 1,531 in November (8 orders), +84%**. December has only just started, so it should not be compared with full months yet.
+**Insight 4: Sales are increasing.** Monthly revenue has increased from **AED 834 in July (4 orders) to AED 1,531 in November (8 orders), +84%**. December is just beginning, so it shouldn't be compared to full months yet.
 
-**Insight 5: Few cancellations, but restock soon.** Only 3 of 40 orders (**7.5%**) were cancelled. However, 9 products have 5 or fewer left, and 2 are sold out (Casio fx-82MS, Introduction to Psychology). → *Restock these before the next semester starts.*
+**Insight 5: Few cancellations, but some products need restocking soon.** Only 3 of 40 orders (**7.5%**) were cancelled. However, 9 products have 5 or fewer left, and 2 of them are sold out (Casio fx-82MS, Introduction to Psychology). → *Restock these before the beginning of the next semester.*
 
-**Limitation of these insights.** Most orders are *generated sample data* (`database/sample-orders.sql`). The script only picked products with more than 15 in stock, so expensive low-stock items such as laptops and textbooks were rarely ordered. That partly explains Insights 1 and 2. With real customers, the numbers would show actual buying behaviour.
+**Limitations of these insights.** The majority of the orders are *sample data* (`database/sample-orders.sql`). The script only picked products which had over 15 in stock, so costly low-stock items like laptops and textbooks were rarely ordered. In part, that is why Insights 1 and 2 are as they are. With real customers, the numbers would show actual purchasing behaviour.
 
-## 2. Smart search: rule-based, not AI (Lab 9)
+## 2. The rule-based search is not an AI search (Lab 9)
 
-Our smart search understands **price rules** ("under 100", "between 50 and 200"), **stock words** ("in stock"), **category words** ("calculator", "laptop") and **several keywords**. The filtering happens in the database (Supabase REST filters), and the results are then ranked with a points system.
+Our smart search understands **price terms** like "under 100" and "between 50 and 200", **stock words** like "in stock", **category words** ("calculator", "laptop") and **several keywords**. The filtering is done during the database query with Supabase REST filters, and the results are then ranked using a points system.
 
-**What we learned from testing it:**
-- *"laptop under 3000"* first listed the **Wireless Mouse** at the top. The word "laptop" only selected the category, and results were then sorted cheapest first. We fixed the ranking so that a product whose *main noun* matches the search ("Lenovo IdeaPad Student **Laptop**") comes before products that only mention it ("**Laptop** Backpack"). Whole-word matches now also beat partial ones, so "pen" ranks the Gel **Pen** Set above the **Pen**cil Kit.
-- *"budget notebook computer"* still returns nothing, although the user means a cheap laptop. "Notebook" is read as the stationery category, and "budget" isn't a rule we wrote.
+**Our experience with the test:**
+- In the *"laptop under 3000"* list, the **Wireless Mouse** was the first to appear. The word "laptop" only selected the category, and the results were then sorted from the cheapest. We changed the ranking so that a product whose *main noun* matches the search ("Lenovo IdeaPad Student **Laptop**") comes before products that only mention it ("**Laptop** Backpack"). Whole-word matches are now also ranked above partial-word matches, so "pen" now ranks the Gel **Pen** Set on top of the **Pen**cil Kit.
+- Even if the user types *"budget notebook computer"*, meaning a cheap laptop, it doesn't find any results. "Notebook" is read as the stationery category, and "budget" is not a rule we have written.
 
-**Reflection.** This is pattern matching. It understands only the exact words and patterns we coded. A real AI search would turn the question and each product into *embeddings* (meaning vectors) or ask a language model, so "cheap", "budget-friendly" and "notebook computer" would be understood by meaning. That needs a secret API key, which cannot be stored in a public GitHub Pages site. It would need a small server, such as a Supabase Edge Function.
+**Reflection.** This is pattern matching. It can only understand the exact words and patterns that we have written. A real AI search would transform the question and every product into *embeddings* (vectors) or ask a language model, so it would understand the meaning of words like "cheap", "budget-friendly" and "notebook computer". That needs a secret API key, which cannot be stored in a public GitHub Pages site. It would require a small server function, such as a Supabase Edge Function.
 
 ## 3. Problems we found and how we solved them
 
@@ -44,10 +44,10 @@ Our smart search understands **price rules** ("under 100", "between 50 and 200")
 | After pushing an update, browsers sometimes mixed the **new page with the old JavaScript** (GitHub Pages caches files for about 10 minutes). | Added a version tag to the changed script links (`admin.js?v=2`, `smart-search.js?v=2`). |
 | Customer emails showed in an admin screenshot meant for a **public** repository. | We hid them before taking the screenshot, because the brief asks us not to expose customer information. |
 
-## 4. Limitations and what we would do next
+## 4. Limitations and plans for the next steps
 
-- **Payment is simulated** (Lab 6). A real shop would mark an order "Paid" only after a payment provider (e.g. Stripe) confirms it. That needs a server-side function.
-- **Checkout uses two requests** (insert the order, then its items). If the second fails, we cancel the empty order. A single database function (RPC) would make it one transaction.
-- **Email confirmation is turned off** for classroom testing. It should be on for real users.
-- **No pagination.** Fine for 27 products, but a large catalogue would need pages or "load more".
-- **AI search** through an Edge Function, as described in section 2.
+- **Simulated payment** (Lab 6). A real shop would mark an order as "Paid" only after the payment is confirmed by the provider (e.g. Stripe). This requires a function on the server.
+- **Checkout requires two requests**: insert the order, and then the order's items. If the second one fails, we cancel the empty order. With one database function (RPC), it would be one transaction.
+- **Email confirmation is off** for classroom testing. It should be turned on for real users.
+- **No pagination.** OK for 27 products, but a big catalogue would require pages or "load more".
+- **AI search** using an Edge Function, as described in section 2.
