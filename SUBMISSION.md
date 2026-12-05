@@ -11,7 +11,7 @@ Everything the brief asks for (section 5), where it is, and what to upload.
 | 5 | Screenshots | The [`screenshots/`](screenshots/) folder (24 images; index in README → *Screenshots*) |
 | 6 | README.md | [`README.md`](README.md) |
 | 7 | Security review | [`docs/security-review.md`](docs/security-review.md) |
-| 8 | Final presentation | `08-Presentation.pptx` + [`docs/presentation-notes.md`](docs/presentation-notes.md) |
+| 8 | Final presentation | `08-Presentation.pptx` |
 
 Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](docs/reflection.md).
 
@@ -21,7 +21,7 @@ Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](do
 - [ ] Changes committed and pushed; the live site checked after the push (Ctrl+F5).
 - [ ] The repository is **Public** and the Pages site opens in a private/incognito window.
 - [ ] No passwords, service_role key or real customer data in the repository.
-- [ ] Every group member can explain the code (see `docs/presentation-notes.md`).
+- [ ] Every group member can explain the code.
 
 ## README requirements (section 5)
 

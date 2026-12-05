@@ -65,7 +65,6 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 ├── docs/
 │   ├── erd.png / erd.svg    Entity Relationship Diagram
 │   ├── reflection.md        Business insights, smart-search reflection, lessons learned
-│   ├── presentation-notes.md  Presentation script and likely questions
 │   ├── rest-api.md          curl tests for GET / POST / PATCH / DELETE (Lab 7)
 │   ├── security-review.md   Five risks and how they are handled
 │   └── image-credits.md     Unsplash photographers for the product photos
