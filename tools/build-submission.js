@@ -61,6 +61,8 @@ async function mdToPdf(mdFile, pdfName, title) {
   th, td { border: 1px solid #d6cfc1; padding: 4px 7px; text-align: left; vertical-align: top; }
   th { background: #f1ece2; }
   tr { page-break-inside: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+  li, p { orphans: 2; widows: 2; }
   code { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f3f0ea; padding: 1px 3px; border-radius: 3px; }
   pre { background: #f3f0ea; padding: 8px 10px; border-radius: 6px; white-space: pre-wrap; page-break-inside: avoid; }
   pre code { background: none; padding: 0; }
