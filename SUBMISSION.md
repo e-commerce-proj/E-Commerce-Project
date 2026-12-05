@@ -1,6 +1,6 @@
 # Moodle Submission Checklist – INT424 Final Project
 
-Everything the brief asks for (section 5), where it is, and what to upload.
+Everything the brief asks for (section 5) and where it is. **Upload one file to Moodle: `00-Submission-Document.docx`.** It contains all 8 items (links, full SQL, ERD, screenshots, README, security review, every presentation slide with notes) and the reflection.
 
 | No. | Required submission | Submit this |
 |---|---|---|
@@ -11,7 +11,7 @@ Everything the brief asks for (section 5), where it is, and what to upload.
 | 5 | Screenshots | The [`screenshots/`](screenshots/) folder (24 images; index in README → *Screenshots*) |
 | 6 | README.md | [`README.md`](README.md) |
 | 7 | Security review | [`docs/security-review.md`](docs/security-review.md) |
-| 8 | Final presentation | The slide deck (download as PowerPoint or PDF from its Share menu) + [`docs/presentation-notes.md`](docs/presentation-notes.md) |
+| 8 | Final presentation | `08-Presentation.pptx` (all 16 slides are also in the Word document) + [`docs/presentation-notes.md`](docs/presentation-notes.md) |
 
 Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](docs/reflection.md).
 
@@ -39,4 +39,4 @@ Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](do
 
 ## Building the upload folder
 
-Run `node tools/build-submission.js` in the project folder. It creates **`Moodle Submission/`** with every file above, numbered 01–10, and PDFs of the README, security review, reflection and presentation notes. Re-run it after any change, for example after adding the student names. The presentation files (`08-Presentation.pptx` / `.pdf`) are exported from the slide deck (Share → Export) and are kept when the folder is rebuilt.
+Run `node tools/build-submission.js` in the project folder. It creates **`Moodle Submission/`** with every file above, numbered 01–09, and PDFs of the README, security review and reflection. Re-run it after any change, for example after adding the student names. `08-Presentation.pptx` is exported from the slide deck and kept when the folder is rebuilt.

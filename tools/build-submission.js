@@ -15,7 +15,7 @@ const BROWSERS = ["C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
                   "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"].filter(b => fs.existsSync(b));
 
 // Made outside this script (exported from the slide deck / generated in Word format), never deleted
-const keep = new Set(["00-Submission-Document.docx", "08-Presentation.pptx", "08-Presentation.pdf"]);
+const keep = new Set(["00-Submission-Document.docx", "08-Presentation.pptx"]);
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) if (!keep.has(f)) fs.rmSync(path.join(OUT, f), { recursive: true, force: true });
 
@@ -96,7 +96,6 @@ async function mdToPdf(mdFile, pdfName, title) {
   await mdToPdf("docs/security-review.md", "07-Security-Review.pdf", "CampusShelf – Security Review");
   // extras that support the marks for reflection and explanation
   await mdToPdf("docs/reflection.md", "09-Reflection.pdf", "CampusShelf – Reflection and Interpretation");
-  await mdToPdf("docs/presentation-notes.md", "10-Presentation-Notes.pdf", "CampusShelf – Presentation Notes");
 
   fs.writeFileSync(path.join(OUT, "00-READ-ME-FIRST.txt"), [
     "INT424 Final Project – CampusShelf (Project 1: University Bookstore)",
@@ -110,9 +109,8 @@ async function mdToPdf(mdFile, pdfName, title) {
     "05  Screenshots                  05-Screenshots.zip (24 images)",
     "06  README.md                    06-README.md and 06-README.pdf",
     "07  Security review              07-Security-Review.pdf",
-    "08  Final presentation           08-Presentation.pptx and 08-Presentation.pdf",
+    "08  Final presentation           08-Presentation.pptx",
     "    Extra: reflection            09-Reflection.pdf",
-    "    Extra: presentation notes    10-Presentation-Notes.pdf",
     "",
     "Live site: " + SITE,
     "Code:      " + REPO,
