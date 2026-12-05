@@ -1,6 +1,6 @@
 # Moodle Submission Checklist – INT424 Final Project
 
-Everything the brief asks for (section 5) and where it is. **Upload one file to Moodle: `Moodle-Submission.zip`** (the `Moodle Submission/` folder zipped). It has a file for each item, plus `00-Submission-Document.docx`, which contains all 8 items (links, full SQL, ERD, screenshots, README, security review, every presentation slide with notes) and the reflection.
+Everything the brief asks for (section 5), where it is, and what to upload.
 
 | No. | Required submission | Submit this |
 |---|---|---|
@@ -11,7 +11,7 @@ Everything the brief asks for (section 5) and where it is. **Upload one file to 
 | 5 | Screenshots | The [`screenshots/`](screenshots/) folder (24 images; index in README → *Screenshots*) |
 | 6 | README.md | [`README.md`](README.md) |
 | 7 | Security review | [`docs/security-review.md`](docs/security-review.md) |
-| 8 | Final presentation | `08-Presentation.pptx` (all 16 slides are also in the Word document) + [`docs/presentation-notes.md`](docs/presentation-notes.md) |
+| 8 | Final presentation | `08-Presentation.pptx` + [`docs/presentation-notes.md`](docs/presentation-notes.md) |
 
 Also useful for *Reflection and interpretation* (10%): [`docs/reflection.md`](docs/reflection.md).
 
