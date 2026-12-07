@@ -243,7 +243,7 @@ async function loadOrders() {
         const units = o.order_items.reduce((s, i) => s + i.quantity, 0);
         return `
             <tr>
-                <td>#${o.order_id}</td>
+                <td>#${o.order_id}<br><a class="small" href="invoice.html?id=${o.order_id}">Invoice</a></td>
                 <td>${formatDate(o.order_date)}</td>
                 <td>${escapeHtml(c ? c.name : "—")}<br><span class="muted small">${escapeHtml(c ? c.email : "")}</span></td>
                 <td>${units}</td>

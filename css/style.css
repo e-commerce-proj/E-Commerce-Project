@@ -620,3 +620,52 @@ td select { width: auto; padding: 6px 8px; }
 .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
 .feature h3 { font-size: 1rem; }
 .feature p { margin: 0; color: var(--ink-soft); font-size: .92rem; }
+
+/* --------------------------------------------------------------------------
+   Invoice (invoice.html)
+   -------------------------------------------------------------------------- */
+.invoice-actions { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.invoice {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+}
+.invoice-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 18px; border-bottom: 2px solid var(--brand); }
+.invoice-brand { display: flex; gap: 10px; align-items: center; }
+.invoice-brand strong { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--brand); }
+.invoice-title { text-align: right; }
+.invoice-title h1 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: .04em; text-transform: uppercase; }
+.invoice-meta { display: grid; gap: 20px; margin: 22px 0; }
+@media (min-width: 640px) { .invoice-meta { grid-template-columns: 1fr 1fr; } }
+.invoice-meta dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+.invoice-meta dt { color: var(--ink-soft); }
+.invoice-meta dd { margin: 0; font-weight: 600; }
+.invoice-meta h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); margin: 0 0 4px; }
+.invoice-meta p { margin: 0 0 12px; }
+.invoice-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.invoice-table th { text-align: left; background: #f1ece2; padding: 8px 10px; }
+.invoice-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.invoice-table .num { text-align: right; white-space: nowrap; }
+.invoice-totals { margin: 16px 0 0 auto; max-width: 300px; }
+.invoice-note { margin-top: 24px; }
+.invoice.is-cancelled::after {
+    content: "CANCELLED";
+    position: absolute; top: 45%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-18deg);
+    font-size: 4.5rem; font-weight: 700; letter-spacing: .1em;
+    color: rgba(180, 35, 24, .12);
+    pointer-events: none;
+}
+
+@media print {
+    #site-header, #site-footer, .no-print, .toast { display: none !important; }
+    body { background: #fff; }
+    main.page { padding: 0; max-width: none !important; }
+    .invoice { border: none; box-shadow: none; padding: 0; }
+    .badge { border: 1px solid currentColor; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+.order-actions { display: flex; gap: 8px; flex-wrap: wrap; }

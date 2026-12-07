@@ -29,6 +29,7 @@ async function loadConfirmation() {
     }
 
     document.getElementById("order-number").textContent = "#" + order.order_id;
+    document.getElementById("invoice-link").href = "invoice.html?id=" + order.order_id;
     document.getElementById("order-status").innerHTML =
         `<span class="badge status-${escapeHtml(order.status)}">${escapeHtml(order.status)}</span>`;
 

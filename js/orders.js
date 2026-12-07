@@ -51,9 +51,12 @@ async function loadMyOrders() {
                 </ul>
                 <div class="order-foot">
                     <strong>Total: ${formatAED(order.total)}</strong>
-                    ${canCancel
-                        ? `<button class="btn btn-sm btn-outline cancel-btn" data-id="${order.order_id}">Cancel order</button>`
-                        : ""}
+                    <span class="order-actions">
+                        <a class="btn btn-sm btn-ghost" href="invoice.html?id=${order.order_id}">View invoice</a>
+                        ${canCancel
+                            ? `<button class="btn btn-sm btn-outline cancel-btn" data-id="${order.order_id}">Cancel order</button>`
+                            : ""}
+                    </span>
                 </div>
             </article>`;
     }).join("");
