@@ -24,6 +24,7 @@ CampusShelf is an online bookstore for university students. Students can browse 
 | Checkout with form validation, saving to `orders` and `order_items` | `checkout.html` | 6 |
 | Order confirmation page | `order-confirmation.html` | 6 |
 | **My Orders**: view your own orders and cancel them (UPDATE) | `my-orders.html` | 6 |
+| **Invoice** for every order, printable or saved as PDF (customers see their own, admins see all) | `invoice.html` | – |
 | **Smart search**: price ranges, several keywords, in-stock and category words | `products.html`, `js/smart-search.js` | 9 |
 | **Admin**: add, edit and delete products, and change order status | `admin.html` | 7 |
 | **Product images** stored in Supabase Storage (bucket `product-images`, admin-only upload) | `admin.html`, `database/database.sql` | – |
@@ -44,7 +45,8 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 ├── cart.html                Shopping cart
 ├── checkout.html            Shipping form → creates the order
 ├── order-confirmation.html  Thank-you page
-├── my-orders.html           The customer's own orders (cancel)
+├── my-orders.html           The customer's own orders (cancel, invoice)
+├── invoice.html             Printable invoice for one order
 ├── login.html / register.html
 ├── admin.html               Product + order management (admins only)
 ├── dashboard.html           Analytics (admins only)
@@ -55,7 +57,7 @@ HTML5 · CSS3 (responsive, no framework) · JavaScript (no build step) · Supaba
 │   ├── supabase.js          Supabase URL + anon key  ← edit this
 │   ├── app.js               Shared: header, cart helpers, auth helpers, product card
 │   ├── home.js  products.js  smart-search.js  detail.js
-│   ├── cart.js  checkout.js  confirmation.js  orders.js
+│   ├── cart.js  checkout.js  confirmation.js  orders.js  invoice.js
 │   ├── auth.js  admin.js  dashboard.js
 ├── database/
 │   ├── database.sql         Tables, triggers, RLS policies, views, sample products
