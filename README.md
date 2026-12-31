@@ -6,7 +6,7 @@ CampusShelf is an online bookstore for university students. Students can browse 
 
 | | |
 |---|---|
-| **Student** | Malik Mufid – 202110971 
+| **Student** | Malik Mufid, with a team of four other students at Ajman University |
 | **GitHub repository** | https://github.com/e-commerce-proj/E-Commerce-Project |
 | **Live site (GitHub Pages)** | https://e-commerce-proj.github.io/E-Commerce-Project/ |
 
